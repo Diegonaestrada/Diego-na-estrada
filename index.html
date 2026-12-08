@@ -463,5 +463,27 @@ testarViagens();
   </form>
 </div>
 </section>
+<script>
+let dadosPassageiro = {};
+
+document.getElementById("formReserva").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById("nomePassageiro").value.trim();
+    const telefone = document.getElementById("telefonePassageiro").value.trim();
+
+    if (!nome || !telefone) {
+        alert("Preencha seu nome e WhatsApp.");
+        return;
+    }
+
+    dadosPassageiro = {
+        nome: nome,
+        telefone: telefone
+    };
+
+    alert("Dados preenchidos com sucesso! Vamos escolher seu ônibus e assento.");
+});
+</script>
 </body>
 </html>
