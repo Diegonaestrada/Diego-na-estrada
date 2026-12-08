@@ -385,6 +385,20 @@
   );
 
   console.log("Supabase conectado!");
+async function testarViagens() {
+  const { data, error } = await supabaseClient
+    .from("trips")
+    .select("id, title, destination, departure_date, price");
+
+  if (error) {
+    console.error("Erro ao carregar viagens:", error);
+    return;
+  }
+
+  console.log("Viagens carregadas:", data);
+}
+
+testarViagens();
 </script>
 
 </body>
