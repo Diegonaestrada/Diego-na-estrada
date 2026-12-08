@@ -372,5 +372,20 @@
     © 2026 Diego na Estrada Turismo. Todos os direitos reservados.
   </footer>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const SUPABASE_URL = "https://fotvjdcafprsmqwhgtml.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_9O8EXTzjVAcjPhueMOROyA_1WQWsR8F";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+
+  console.log("Supabase conectado!");
+</script>
+
 </body>
 </html>
