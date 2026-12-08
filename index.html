@@ -407,13 +407,33 @@ testarViagens();
     <p>Preencha seus dados para solicitar sua vaga na 7ª Romaria.</p>
   </div>
 
-  <div class="reserva">
-    <h3>7ª Romaria – Casa da Mãe Aparecida</h3>
-    <p>11 a 13 de junho de 2027</p>
-    <p>Valor por pessoa: <strong>R$ 920,00</strong></p>
+ <div class="reserva">
+  <h3>7ª Romaria – Casa da Mãe Aparecida</h3>
+  <p>11 a 13 de junho de 2027</p>
+  <p>Valor por pessoa: <strong>R$ 920,00</strong></p>
 
-    <p>Em breve, você poderá preencher seus dados e escolher seu assento.</p>
-  </div>
+  <form id="formReserva">
+    <label for="nomePassageiro">Nome completo</label>
+    <input
+      type="text"
+      id="nomePassageiro"
+      placeholder="Digite seu nome completo"
+      required
+    >
+
+    <label for="telefonePassageiro">WhatsApp</label>
+    <input
+      type="tel"
+      id="telefonePassageiro"
+      placeholder="(00) 00000-0000"
+      required
+    >
+
+    <button type="submit" class="botao">
+      Continuar reserva
+    </button>
+  </form>
+</div>
 </section>
 </body>
 </html>
