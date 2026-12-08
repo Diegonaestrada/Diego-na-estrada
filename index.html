@@ -461,6 +461,24 @@ testarViagens();
       Continuar reserva
     </button>
   </form>
+  <div id="mapaAssentos" style="margin-top:30px;">
+  <h3>Escolha seu assento</h3>
+  <p>Selecione o piso do ônibus:</p>
+
+  <div style="display:flex; gap:10px; margin:15px 0;">
+    <button type="button" onclick="mostrarPiso('superior')">
+      Piso superior
+    </button>
+
+    <button type="button" onclick="mostrarPiso('inferior')">
+      Piso inferior
+    </button>
+  </div>
+
+  <div id="areaAssentos">
+    <p>Selecione um piso para visualizar os assentos.</p>
+  </div>
+</div>
 </div>
 </section>
 <script>
@@ -484,6 +502,40 @@ document.getElementById("formReserva").addEventListener("submit", function(event
 
     alert("Dados preenchidos com sucesso! Vamos escolher seu ônibus e assento.");
 });
+async function mostrarPiso(piso) {
+  const area = document.getElementById("areaAssentos");
+
+  area.innerHTML = "<p>Carregando assentos...</p>";
+
+  const { data, error } = await supabaseClient
+    .from("seats")
+    .select("id, floor")
+    .eq("floor", piso)
+    .order("id");
+
+  if (error) {
+    area.innerHTML = "<p>Não foi possível carregar os assentos.</p>";
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    area.innerHTML = "<p>Nenhum assento encontrado neste piso.</p>";
+    return;
+  }
+
+  area.innerHTML = `
+    <h4>${piso === "superior" ? "Piso superior" : "Piso inferior"}</h4>
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;">
+      ${data.map(assento => `
+        <button type="button"
+          style="padding:14px 5px; border:1px solid #ccc; border-radius:8px;">
+          ${assento.id}
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
 </script>
 </body>
 </html>
