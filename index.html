@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>Diego na Estrada | Turismo e Excursões</title>
+  <meta name="description" content="Viaje com a Diego na Estrada. Confira nossas excursões e reserve sua vaga!">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --azul: #10243a;
+      --azul-claro: #1b3855;
+      --dourado: #d8ad62;
+      --branco: #ffffff;
+      --fundo: #f5f6f8;
+      --texto: #263445;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texto);
+      background: var(--fundo);
+    }
+
+    header {
+      background: var(--azul);
+      color: white;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .marca {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .marca span {
+      display: block;
+      color: var(--dourado);
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-top: 4px;
+    }
+
+    .topo-link {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .hero {
+      min-height: 470px;
+      padding: 85px 8%;
+      color: white;
+      background:
+        linear-gradient(100deg, rgba(8,25,43,.96), rgba(16,36,58,.78)),
+        linear-gradient(135deg, #294b68, #10243a);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-conteudo {
+      max-width: 680px;
+    }
+
+    .etiqueta {
+      color: var(--dourado);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: var(--dourado);
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #e1e7ed;
+      max-width: 520px;
+      margin-bottom: 30px;
+    }
+
+    .botao {
+      display: inline-block;
+      background: var(--dourado);
+      color: var(--azul);
+      text-decoration: none;
+      padding: 16px 27px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .5px;
+      transition: .2s;
+    }
+
+    .botao:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .secao {
+      padding: 65px 7%;
+    }
+
+    .titulo-secao {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .titulo-secao small {
+      color: #a77c36;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .titulo-secao h2 {
+      color: var(--azul);
+      font-size: 31px;
+      margin-top: 10px;
+    }
+
+    .viagem {
+      background: white;
+      max-width: 850px;
+      margin: auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(16,36,58,.09);
+    }
+
+    .viagem-topo {
+      background: var(--azul);
+      color: white;
+      padding: 28px;
+    }
+
+    .viagem-topo small {
+      color: var(--dourado);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .viagem-topo h3 {
+      font-size: 27px;
+      margin-top: 10px;
+    }
+
+    .viagem-corpo {
+      padding: 30px;
+    }
+
+    .detalhes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .detalhe {
+      border-bottom: 1px solid #e8ebef;
+      padding-bottom: 15px;
+    }
+
+    .detalhe small {
+      display: block;
+      color: #778394;
+      margin-bottom: 7px;
+    }
+
+    .detalhe strong {
+      color: var(--azul);
+      font-size: 16px;
+    }
+
+    .preco {
+      background: #f8f4eb;
+      border: 1px solid #ead9b7;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 28px 0;
+      text-align: center;
+    }
+
+    .preco small {
+      display: block;
+      color: #725a34;
+      margin-bottom: 5px;
+    }
+
+    .preco strong {
+      color: var(--azul);
+      font-size: 35px;
+    }
+
+    .reserva {
+      text-align: center;
+      padding: 35px 15px;
+      background: #f5f6f8;
+      border-radius: 8px;
+    }
+
+    .reserva h3 {
+      color: var(--azul);
+      margin-bottom: 12px;
+    }
+
+    .reserva p {
+      color: #667386;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .sobre {
+      background: var(--azul);
+      color: white;
+      text-align: center;
+      padding: 55px 8%;
+    }
+
+    .sobre h2 {
+      color: var(--dourado);
+      margin-bottom: 15px;
+    }
+
+    .sobre p {
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.8;
+      color: #e0e6ed;
+    }
+
+    footer {
+      background: #0a1929;
+      color: #c5ced8;
+      text-align: center;
+      padding: 22px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 17px 5%;
+      }
+
+      .hero {
+        padding: 70px 7%;
+        min-height: 440px;
+      }
+
+      .detalhes {
+        grid-template-columns: 1fr;
+      }
+
+      .viagem-corpo {
+        padding: 22px;
+      }
+
+      .titulo-secao h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="marca">
+      DIEGO NA ESTRADA
+      <span>TURISMO E EXCURSÕES</span>
+    </div>
+    <a class="topo-link" href="#viagens">Nossas viagens</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-conteudo">
+      <div class="etiqueta">SUA PRÓXIMA VIAGEM COMEÇA AQUI</div>
+      <h1>Descubra novos caminhos. <span>Viva experiências.</span></h1>
+      <p>
+        Viaje com tranquilidade, conforto e segurança.
+        A Diego na Estrada leva você a destinos especiais.
+      </p>
+      <a href="#viagens" class="botao">CONHEÇA NOSSAS VIAGENS</a>
+    </div>
+  </section>
+
+  <section class="secao" id="viagens">
+    <div class="titulo-secao">
+      <small>PRÓXIMO DESTINO</small>
+      <h2>Viagens disponíveis</h2>
+    </div>
+
+    <article class="viagem">
+      <div class="viagem-topo">
+        <small>JUNHO DE 2027</small>
+        <h3>7ª Romaria – Casa da Mãe Aparecida</h3>
+      </div>
+
+      <div class="viagem-corpo">
+        <div class="detalhes">
+          <div class="detalhe">
+            <small>Destino</small>
+            <strong>Aparecida – SP</strong>
+          </div>
+          <div class="detalhe">
+            <small>Data</small>
+            <strong>11 a 13 de junho de 2027</strong>
+          </div>
+          <div class="detalhe">
+            <small>Hospedagem</small>
+            <strong>Coroa Santa Hotel</strong>
+          </div>
+          <div class="detalhe">
+            <small>Transporte</small>
+            <strong>Unitur Turismo</strong>
+          </div>
+        </div>
+
+        <div class="preco">
+          <small>Valor por pessoa</small>
+          <strong>R$ 920,00</strong>
+        </div>
+
+        <div class="reserva" id="reserva">
+          <h3>Garanta sua participação!</h3>
+          <p>
+            Escolha sua viagem e prepare-se para viver
+            momentos especiais em Aparecida.
+          </p>
+          <a href="#reserva" class="botao">RESERVAR MINHA VAGA</a>
+          <p style="font-size:12px; margin-top:15px; margin-bottom:0;">
+            Sistema de reservas e escolha de assentos em implantação.
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="sobre">
+    <h2>Diego na Estrada</h2>
+    <p>
+      Mais do que viajar, queremos proporcionar experiências,
+      criar boas lembranças e levar você a destinos inesquecíveis.
+      Vamos juntos nessa estrada!
+    </p>
+  </section>
+
+  <footer>
+    © 2026 Diego na Estrada Turismo. Todos os direitos reservados.
+  </footer>
+
+</body>
+</html>
