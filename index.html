@@ -485,6 +485,7 @@ testarViagens();
   <button
     type="button"
     id="confirmarReserva"
+    onclick="confirmarReserva()"
     class="botao">
     Confirmar reserva
   </button>
@@ -533,7 +534,46 @@ function selecionarPoltrona(numero, botao) {
   console.log("Assento selecionado:", numero);
 }
 
-async function mostrarPiso(piso) {
+async function confirmarReserva() {
+  if (!dadosPassageiro.nome || !dadosPassageiro.telefone) {
+    alert("Preencha seu nome e WhatsApp primeiro.");
+    return;
+  }
+
+  if (!pisoSelecionado || !assentoSelecionado) {
+    alert("Escolha o piso e um assento.");
+    return;
+  }
+
+  const botao = document.getElementById("confirmarReserva");
+  botao.disabled = true;
+  botao.textContent = "Enviando reserva...";
+
+  try {
+    const { data, error } = await supabaseClient.rpc("criar_reserva", {
+      p_trip_id: "295d44a7-2382-41ad-b890-1304f0c6b1cd",
+      p_bus_id: "4da0653a-df88-41cc-a4e9-b728bdf5f695",
+      p_seat_id: assentoSelecionado,
+      p_nome: dadosPassageiro.nome,
+      p_telefone: dadosPassageiro.telefone
+    });
+
+    if (error) throw error;
+
+    alert("Solicitação enviada! Sua reserva está pendente de aprovação.");
+
+    assentoSelecionado = null;
+    await mostrarPiso(pisoSelecionado);
+
+  } catch (erro) {
+    console.error("Erro na reserva:", erro);
+    alert("Não foi possível realizar a reserva: " + erro.message);
+  } finally {
+    botao.disabled = false;
+    botao.textContent = "Confirmar reserva";
+  }
+}
+  async function mostrarPiso(piso) {
   pisoSelecionado = piso;
 assentoSelecionado = null;
   const area = document.getElementById("areaAssentos");
