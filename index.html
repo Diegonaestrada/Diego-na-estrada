@@ -590,7 +590,22 @@ assentoSelecionado = null;
     .eq("floor", piso)
     .eq("bus_id", "4da0653a-df88-41cc-a4e9-b728bdf5f695")
     .order("id");
-  const assentosOcupados = [];
+ const { data: ocupados, error: erroOcupados } = await supabaseClient.rpc(
+  "assentos_ocupados",
+  {
+    p_trip_id: TRIP_ID,
+    p_bus_id: BUS_ID
+  }
+);
+
+if (erroOcupados) {
+  console.error("Erro ao consultar assentos ocupados:", erroOcupados);
+  area.innerHTML = "<p>Não foi possível verificar os assentos ocupados.</p>";
+  return;
+}
+
+const assentosOcupados = (ocupados || []).map(item => item.seat_id);
+    
   if (error) {
     area.innerHTML = "<p>Não foi possível carregar os assentos.</p>";
     console.error(error);
