@@ -825,12 +825,9 @@ assentoSelecionado = null;
 
 } catch (erro) {
   console.error("Erro ao montar o mapa:", erro);
-  area.innerHTML = "<p>Erro ao carregar o mapa. Confira o console.</p>";
+  area.innerHTML = "<p>ERRO: " + (erro.message || erro) + "</p>";
 }
-
 }
-
-</script>
 
 </script>
 </body>
