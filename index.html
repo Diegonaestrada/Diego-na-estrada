@@ -530,6 +530,8 @@ assentoSelecionado = null;
   const area = document.getElementById("areaAssentos");
 
   area.innerHTML = "<p>Carregando assentos...</p>";
+  
+  try {
 
   const { data, error } = await supabaseClient
     .from("seats")
@@ -818,9 +820,17 @@ assentoSelecionado = null;
 }
     </style>
 
-    ${conteudo}
+      ${conteudo}
   `;
+
+} catch (erro) {
+  console.error("Erro ao montar o mapa:", erro);
+  area.innerHTML = "<p>Erro ao carregar o mapa. Confira o console.</p>";
 }
+
+}
+
+</script>
 
 </script>
 </body>
