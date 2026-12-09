@@ -504,6 +504,7 @@ document.getElementById("formReserva").addEventListener("submit", function(event
 });
 
 let assentoSelecionado = null;
+  let pisoSelecionado = null;
 
 function selecionarPoltrona(numero, botao) {
   document.querySelectorAll(".poltrona").forEach(p => {
@@ -522,6 +523,8 @@ function selecionarPoltrona(numero, botao) {
 }
 
 async function mostrarPiso(piso) {
+  pisoSelecionado = piso;
+assentoSelecionado = null;
   const area = document.getElementById("areaAssentos");
 
   area.innerHTML = "<p>Carregando assentos...</p>";
