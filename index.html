@@ -537,6 +537,19 @@ assentoSelecionado = null;
     .eq("floor", piso)
     .eq("bus_id", "4da0653a-df88-41cc-a4e9-b728bdf5f695")
     .order("id");
+  const { data: ocupados, error: erroOcupados } = await supabaseClient
+  .rpc("assentos_ocupados", {
+    p_trip_id: TRIP_ID,
+    p_bus_id: BUS_ID
+  });
+
+if (erroOcupados) {
+  console.error("Erro ao consultar assentos ocupados:", erroOcupados);
+  area.innerHTML = "<p>Não foi possível carregar a disponibilidade dos assentos.</p>";
+  return;
+}
+
+const assentosOcupados = (ocupados || []).map(item => item.seat_id);
 
   if (error) {
     area.innerHTML = "<p>Não foi possível carregar os assentos.</p>";
@@ -549,23 +562,24 @@ assentoSelecionado = null;
     return;
   }
 
-  const criarPoltrona = (numero) => {
-    if (!numero) return `<div class="espaco"></div>`;
+ const criarPoltrona = (numero) => {
+  if (!numero) return `<div class="espaco"></div>`;
 
-    const existe = data.find(a => Number(a.id) === numero);
+  const existe = data.find(a => Number(a.id) === numero);
 
-    if (!existe) return `<div class="espaco"></div>`;
+  if (!existe) return `<div class="espaco"></div>`;
 
-    return `
-      <button
-        type="button"
-        class="poltrona"
-        onclick="selecionarPoltrona(${numero}, this)">
-        ${numero}
-      </button>
-    `;
-  };
+  const ocupada = assentosOcupados.includes(numero);
 
+  return `
+    <button
+      type="button"
+      class="poltrona ${ocupada ? 'ocupada' : ''}"
+      ${ocupada ? 'disabled title="Assento reservado"' : `onclick="selecionarPoltrona(${numero}, this)"`}>
+      ${numero}
+    </button>
+  `;
+};
   let conteudo = "";
 
   if (piso === "superior") {
