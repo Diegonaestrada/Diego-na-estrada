@@ -460,6 +460,17 @@ testarViagens();
       required
     >
 
+    <label for="formaPagamento">Forma de pagamento</label>
+<select id="formaPagamento" required>
+  <option value="">Selecione uma opção</option>
+  <option value="pix">Mensal via Pix</option>
+  <option value="dinheiro">Mensal em dinheiro</option>
+  <option value="cartao">Cartão de crédito (com juros da maquininha)</option>
+</select>
+
+<p><strong>Entrada obrigatória: R$ 230,00</strong></p>
+<p>O saldo restante será dividido em pagamentos mensais, conforme o mês escolhido. A viagem deverá estar totalmente quitada até 10 dias antes do embarque.</p>
+    
     <button type="submit" class="botao">
       Continuar reserva
     </button>
