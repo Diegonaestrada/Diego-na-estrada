@@ -148,10 +148,12 @@ async function carregarReservas() {
 
       ${r.payment_deadline ? "Prazo de pagamento: " + new Date(r.payment_deadline).toLocaleString("pt-BR") + "<br>" : ""}
 
-    ${r.status === "pending" ? `
+   ${r.status === "pending" ? `
   <button onclick="aprovarReserva('${r.id}')">Aprovar</button>
   <button onclick="rejeitarReserva('${r.id}')">Rejeitar</button>
-` : r.status === "approved" ? `
+` : ""}
+
+${r.status === "approved" ? `
   <button onclick="marcarComoPaga('${r.id}')">Marcar como paga</button>
 ` : ""}
   `).join("");
