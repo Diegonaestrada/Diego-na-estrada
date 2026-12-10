@@ -430,6 +430,52 @@ async function testarViagens() {
 }
 
 testarViagens();
+
+document.addEventListener("DOMContentLoaded", function () {
+  const formaSaldo = document.getElementById("formaSaldo");
+  if (!formaSaldo) return;
+
+  const calculo = document.createElement("div");
+  calculo.id = "calculoParcelas";
+  calculo.style.cssText = "margin:18px 0;padding:16px;background:#f5f5f5;border-radius:8px;font-size:17px;line-height:1.6;";
+  formaSaldo.insertAdjacentElement("afterend", calculo);
+
+  function calcularParcelas() {
+    if (formaSaldo.value === "cartao") {
+      calculo.innerHTML = "<strong>Pagamento no cartão:</strong><br>O saldo de R$ 690,00 será pago no cartão, com os juros da maquininha.";
+      return;
+    }
+
+    if (!formaSaldo.value) {
+      calculo.innerHTML = "Escolha a forma de pagamento para calcular as parcelas.";
+      return;
+    }
+
+    const hoje = new Date();
+    const anoAtual = hoje.getFullYear();
+    const mesAtual = hoje.getMonth();
+
+    let meses = (2027 - anoAtual) * 12 + (4 - mesAtual);
+    meses = Math.max(1, meses);
+
+    const saldo = 690;
+    const parcela = saldo / meses;
+
+    calculo.innerHTML =
+      "<strong>Seu planejamento de pagamento:</strong><br>" +
+      "Saldo restante: R$ 690,00<br>" +
+      "Quantidade de parcelas: " + meses + "<br>" +
+      "Valor mensal: <strong>R$ " +
+      parcela.toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + "</strong><br><small>As parcelas deverão ser pagas até maio de 2027.</small>";
+  }
+
+  formaSaldo.addEventListener("change", calcularParcelas);
+  calcularParcelas();
+});
+
 </script>
 <section id="formulario-reserva" class="secao">
   <div class="titulo-secao">
