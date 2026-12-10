@@ -103,6 +103,7 @@ async function carregarReservas() {
     .from("reservations")
     .select("id, passenger_name, phone, seat_id, status, created_at, payment_deadline")
     .order("created_at", { ascending: false });
+  .filter("status", "in", '("pending","approved","paid")');
 
   if (error) {
     lista.innerHTML = "";
