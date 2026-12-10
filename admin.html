@@ -52,12 +52,22 @@
       <button onclick="entrar()">Entrar</button>
     </div>
 
-    <div id="reservas" hidden>
-      <h3>Solicitações de reserva</h3>
-      <button onclick="carregarReservas()">Atualizar reservas</button>
-      <div id="lista"></div>
-      <button onclick="sair()">Sair</button>
-    </div>
+  <div id="reservas" hidden>
+  <h3>Gerenciar reservas</h3>
+
+  <div class="abas">
+    <button onclick="filtrarReservas('pending')">Pendentes</button>
+    <button onclick="filtrarReservas('approved')">Aprovadas</button>
+    <button onclick="filtrarReservas('paid')">Pagas</button>
+    <button onclick="filtrarReservas('rejected')">Rejeitadas</button>
+  </div>
+
+  <button onclick="carregarReservas()">Atualizar reservas</button>
+
+  <div id="lista"></div>
+
+  <button onclick="sair()">Sair</button>
+</div>
 
     <p id="mensagem"></p>
   </div>
@@ -93,6 +103,14 @@ async function entrar() {
   await carregarReservas();
 }
 
+
+let statusReservaAtual = "pending";
+
+function filtrarReservas(status) {
+  statusReservaAtual = status;
+  carregarReservas();
+}
+
 async function carregarReservas() {
   const lista = document.getElementById("lista");
   const mensagem = document.getElementById("mensagem");
@@ -103,7 +121,6 @@ async function carregarReservas() {
     .from("reservations")
     .select("id, passenger_name, phone, seat_id, status, created_at, payment_deadline")
     .order("created_at", { ascending: false });
-  .filter("status", "in", '("pending","approved","paid")');
 
   if (error) {
     lista.innerHTML = "";
@@ -113,24 +130,30 @@ async function carregarReservas() {
 
   mensagem.textContent = "";
 
-  if (!data.length) {
-    lista.innerHTML = "Nenhuma reserva encontrada.";
+  const reservasFiltradas = (data || []).filter(
+    reserva => reserva.status === statusReservaAtual
+  );
+
+  if (reservasFiltradas.length === 0) {
+    lista.innerHTML = "Nenhuma reserva encontrada nesta aba.";
     return;
   }
 
- lista.innerHTML = data.map(r => `
-  <div style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:8px">
-    <strong>${r.passenger_name}</strong><br>
-    WhatsApp: ${r.phone}<br>
-    Assento: ${r.seat_id}<br>
-    Status: ${r.status}<br>
+  lista.innerHTML = reservasFiltradas.map(r => `
+    <div style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:8px">
+      <strong>${r.passenger_name}</strong><br>
+      WhatsApp: ${r.phone}<br>
+      Assento: ${r.seat_id}<br>
+      Status: ${r.status}<br>
 
-    ${r.status === "pending" ? `
-      <button onclick="aprovarReserva('${r.id}')">Aprovar</button>
-      <button onclick="rejeitarReserva('${r.id}')">Rejeitar</button>
-    ` : ""}
-  </div>
-`).join("");
+      ${r.payment_deadline ? "Prazo de pagamento: " + new Date(r.payment_deadline).toLocaleString("pt-BR") + "<br>" : ""}
+
+      ${r.status === "pending" ? `
+        <button onclick="aprovarReserva('${r.id}')">Aprovar</button>
+        <button onclick="rejeitarReserva('${r.id}')">Rejeitar</button>
+      ` : ""}
+    </div>
+  `).join("");
 }
 
   async function aprovarReserva(id) {
