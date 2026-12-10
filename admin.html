@@ -154,6 +154,20 @@ Forma de pagamento do saldo: ${
   r.forma_saldo === "dinheiro_mensal" ? "Mensal em dinheiro" :
   r.forma_saldo === "cartao" ? "Cartão de crédito" : "Não informado"
 }<br>
+
+${r.forma_saldo === "pix_mensal" || r.forma_saldo === "dinheiro_mensal" ? (() => {
+  const dataReserva = new Date(r.created_at);
+  let quantidade = (2027 - dataReserva.getFullYear()) * 12 + (4 - dataReserva.getMonth());
+  quantidade = Math.max(1, quantidade);
+  const valor = 690 / quantidade;
+
+  return "Quantidade de parcelas: " + quantidade +
+    "<br>Valor de cada parcela: R$ " +
+    valor.toLocaleString("pt-BR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }) + "<br>";
+})() : r.forma_saldo === "cartao" ? "Saldo no cartão: R$ 690,00<br>" : ""}
       Assento: ${r.seat_id}<br>
       Status: ${r.status}<br>
 
