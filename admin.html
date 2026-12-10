@@ -187,9 +187,35 @@ ${r.status === "approved" ? `
 ${r.status === "paid" ? `
   <button onclick="cancelarReserva('${r.id}')">Cancelar reserva</button>
 ` : ""}
+
+${r.status === "rejected" || r.status === "cancelled" ? `
+  <button onclick="excluirReserva('${r.id}')">Excluir reserva</button>
+` : ""}
+
   `).join("");
 }
 
+async function excluirReserva(id) {
+  const confirmar = confirm(
+    "Tem certeza que deseja excluir definitivamente esta reserva?"
+  );
+
+  if (!confirmar) return;
+
+  const { error } = await supabaseClient.rpc(
+    "excluir_reserva_finalizada",
+    { p_reserva_id: id }
+  );
+
+  if (error) {
+    alert("Erro ao excluir reserva: " + error.message);
+    return;
+  }
+
+  alert("Reserva excluída com sucesso!");
+  carregarReservas();
+}
+  
 function enviarWhatsApp(nome, telefone, assento) {
   let numero = telefone.replace(/\D/g, "");
 
