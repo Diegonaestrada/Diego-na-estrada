@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | Diego na Estrada</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f7;
+      color: #142b43;
+      padding: 25px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .painel {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 3px 15px #0001;
+    }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin: 9px 0;
+      box-sizing: border-box;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    input { border: 1px solid #ccc; }
+    button {
+      background: #d9ad5e;
+      color: #142b43;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #mensagem { margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <div class="painel">
+    <h1>Diego na Estrada</h1>
+    <h2>Painel administrativo</h2>
+
+    <div id="login">
+      <h3>Acesso restrito</h3>
+      <input id="email" type="email" placeholder="Seu e-mail">
+      <input id="senha" type="password" placeholder="Sua senha">
+      <button onclick="entrar()">Entrar</button>
+    </div>
+
+    <div id="reservas" hidden>
+      <h3>Solicitações de reserva</h3>
+      <button onclick="carregarReservas()">Atualizar reservas</button>
+      <div id="lista"></div>
+      <button onclick="sair()">Sair</button>
+    </div>
+
+    <p id="mensagem"></p>
+  </div>
+
+<script>
+const SUPABASE_URL = "https://fotvjdcafprsmqwhgtml.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_9O8EXTzjVAcjPhueMOROyA_1WQWsR8F";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+async function entrar() {
+  const email = document.getElementById("email").value.trim();
+  const senha = document.getElementById("senha").value;
+  const mensagem = document.getElementById("mensagem");
+
+  mensagem.textContent = "Verificando acesso...";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password: senha
+  });
+
+  if (error) {
+    mensagem.textContent = "Não foi possível entrar: " + error.message;
+    return;
+  }
+
+  document.getElementById("login").hidden = true;
+  document.getElementById("reservas").hidden = false;
+  await carregarReservas();
+}
+
+async function carregarReservas() {
+  const lista = document.getElementById("lista");
+  const mensagem = document.getElementById("mensagem");
+
+  lista.innerHTML = "Carregando reservas...";
+
+  const { data, error } = await supabaseClient
+    .from("reservations")
+    .select("id, passenger_name, phone, seat_id, status, created_at, payment_deadline")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    lista.innerHTML = "";
+    mensagem.textContent = "Erro ao carregar reservas: " + error.message;
+    return;
+  }
+
+  mensagem.textContent = "";
+
+  if (!data.length) {
+    lista.innerHTML = "Nenhuma reserva encontrada.";
+    return;
+  }
+
+  lista.innerHTML = data.map(r => `
+    <div style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:8px">
+      <strong>${r.passenger_name}</strong><br>
+      WhatsApp: ${r.phone}<br>
+      Assento: ${r.seat_id}<br>
+      Status: ${r.status}
+    </div>
+  `).join("");
+}
+
+async function sair() {
+  await supabaseClient.auth.signOut();
+  document.getElementById("login").hidden = false;
+  document.getElementById("reservas").hidden = true;
+  document.getElementById("senha").value = "";
+  document.getElementById("mensagem").textContent = "Você saiu do painel.";
+}
+</script>
+</body>
+</html>
