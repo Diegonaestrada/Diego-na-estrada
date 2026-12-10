@@ -117,17 +117,58 @@ async function carregarReservas() {
     return;
   }
 
-  lista.innerHTML = data.map(r => `
-    <div style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:8px">
-      <strong>${r.passenger_name}</strong><br>
-      WhatsApp: ${r.phone}<br>
-      Assento: ${r.seat_id}<br>
-      Status: ${r.status}
-    </div>
-  `).join("");
+ lista.innerHTML = data.map(r => `
+  <div style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:8px">
+    <strong>${r.passenger_name}</strong><br>
+    WhatsApp: ${r.phone}<br>
+    Assento: ${r.seat_id}<br>
+    Status: ${r.status}<br>
+
+    ${r.status === "pending" ? `
+      <button onclick="aprovarReserva('${r.id}')">Aprovar</button>
+      <button onclick="rejeitarReserva('${r.id}')">Rejeitar</button>
+    ` : ""}
+  </div>
+`).join("");
 }
 
-async function sair() {
+  async function aprovarReserva(id) {
+  const confirmar = confirm("Deseja aprovar esta reserva e iniciar o prazo de pagamento de 24 horas?");
+  if (!confirmar) return;
+
+  const { error } = await supabaseClient.rpc("aprovar_reserva", {
+    p_reserva_id: id
+  });
+
+  if (error) {
+    alert("Erro ao aprovar: " + error.message);
+    return;
+  }
+
+  alert("Reserva aprovada! O prazo de pagamento de 24 horas começou.");
+  carregarReservas();
+}
+
+async function rejeitarReserva(id) {
+  const confirmar = confirm("Deseja realmente rejeitar esta reserva?");
+  if (!confirmar) return;
+
+  const { error } = await supabaseClient
+    .from("reservations")
+    .update({ status: "rejected" })
+    .eq("id", id)
+    .eq("status", "pending");
+
+  if (error) {
+    alert("Erro ao rejeitar: " + error.message);
+    return;
+  }
+
+  alert("Reserva rejeitada com sucesso!");
+  carregarReservas();
+}
+  
+  async function sair() {
   await supabaseClient.auth.signOut();
   document.getElementById("login").hidden = false;
   document.getElementById("reservas").hidden = true;
