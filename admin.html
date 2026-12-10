@@ -156,6 +156,11 @@ async function carregarReservas() {
 
 ${r.status === "approved" ? `
   <button onclick="marcarComoPaga('${r.id}')">Marcar como paga</button>
+  <button onclick="cancelarReserva('${r.id}')">Cancelar reserva</button>
+` : ""}
+
+${r.status === "paid" ? `
+  <button onclick="cancelarReserva('${r.id}')">Cancelar reserva</button>
 ` : ""}
   `).join("");
 }
@@ -215,6 +220,28 @@ async function rejeitarReserva(id) {
   }
 
   alert("Pagamento confirmado com sucesso!");
+  carregarReservas();
+}
+
+  async function cancelarReserva(id) {
+  const confirmar = confirm(
+    "Deseja cancelar esta reserva? O assento será liberado."
+  );
+
+  if (!confirmar) return;
+
+  const { error } = await supabaseClient
+    .from("reservations")
+    .update({ status: "cancelled" })
+    .eq("id", id)
+    .in("status", ["approved", "paid"]);
+
+  if (error) {
+    alert("Erro ao cancelar: " + error.message);
+    return;
+  }
+
+  alert("Reserva cancelada com sucesso!");
   carregarReservas();
 }
   
