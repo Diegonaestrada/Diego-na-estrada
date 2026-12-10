@@ -156,6 +156,7 @@ async function carregarReservas() {
 
 ${r.status === "approved" ? `
   <button onclick="marcarComoPaga('${r.id}')">Marcar como paga</button>
+  <button onclick="enviarWhatsApp('${encodeURIComponent(r.passenger_name)}','${String(r.phone).replace(/\D/g, '')}',${r.seat_id})">Enviar confirmação pelo WhatsApp</button>
   <button onclick="cancelarReserva('${r.id}')">Cancelar reserva</button>
 ` : ""}
 
@@ -165,6 +166,27 @@ ${r.status === "paid" ? `
   `).join("");
 }
 
+function enviarWhatsApp(nome, telefone, assento) {
+  let numero = telefone.replace(/\D/g, "");
+
+  if (!numero.startsWith("55")) {
+    numero = "55" + numero;
+  }
+
+  const mensagem =
+    `Olá, ${nome}! Sua reserva para a 7ª Romaria – Casa da Mãe Aparecida foi aprovada!\n\n` +
+    `Poltrona: ${assento}\n` +
+    `Data da viagem: 11 a 13 de junho de 2027\n` +
+    `Horário de saída: 19h40\n` +
+    `Local de embarque: Posto Coopermota\n\n` +
+    `Lembre-se de que o prazo para pagamento da entrada é de 24 horas.\n\n` +
+    `Diego na Estrada Turismo`;
+
+  const link = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem);
+
+  window.open(link, "_blank");
+}
+  
   async function aprovarReserva(id) {
   const confirmar = confirm("Deseja aprovar esta reserva e iniciar o prazo de pagamento de 24 horas?");
   if (!confirmar) return;
