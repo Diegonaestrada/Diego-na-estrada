@@ -566,10 +566,12 @@ document.getElementById("formReserva").addEventListener("submit", function(event
   return;
 }
 
-    dadosPassageiro = {
+dadosPassageiro = {
   nome: nome,
   telefone: telefone,
-  cpf: cpf
+  cpf: cpf,
+  formaEntrada: document.getElementById("formaEntrada").value,
+  formaSaldo: document.getElementById("formaSaldo").value
 };
 
     alert("Dados preenchidos com sucesso! Vamos escolher seu ônibus e assento.");
