@@ -148,11 +148,12 @@ async function carregarReservas() {
 
       ${r.payment_deadline ? "Prazo de pagamento: " + new Date(r.payment_deadline).toLocaleString("pt-BR") + "<br>" : ""}
 
-      ${r.status === "pending" ? `
-        <button onclick="aprovarReserva('${r.id}')">Aprovar</button>
-        <button onclick="rejeitarReserva('${r.id}')">Rejeitar</button>
-      ` : ""}
-    </div>
+    ${r.status === "pending" ? `
+  <button onclick="aprovarReserva('${r.id}')">Aprovar</button>
+  <button onclick="rejeitarReserva('${r.id}')">Rejeitar</button>
+` : r.status === "approved" ? `
+  <button onclick="marcarComoPaga('${r.id}')">Marcar como paga</button>
+` : ""}
   `).join("");
 }
 
@@ -189,6 +190,28 @@ async function rejeitarReserva(id) {
   }
 
   alert("Reserva rejeitada com sucesso!");
+  carregarReservas();
+}
+
+  async function marcarComoPaga(id) {
+  const confirmar = confirm("Confirma que recebeu o pagamento desta reserva?");
+  if (!confirmar) return;
+
+  const { error } = await supabaseClient
+    .from("reservations")
+    .update({
+      status: "paid",
+      paid_at: new Date().toISOString()
+    })
+    .eq("id", id)
+    .eq("status", "approved");
+
+  if (error) {
+    alert("Erro ao registrar pagamento: " + error.message);
+    return;
+  }
+
+  alert("Pagamento confirmado com sucesso!");
   carregarReservas();
 }
   
