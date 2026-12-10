@@ -451,14 +451,12 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    const mesEscolhido = Number(document.getElementById("mesInicio").value);
+const hoje = new Date();
+const anoAtual = hoje.getFullYear();
+const mesAtual = hoje.getMonth();
 
-if (!mesEscolhido) {
-  calculo.innerHTML = "Escolha o mês para visualizar o parcelamento.";
-  return;
-}
-
-const meses = 6 - mesEscolhido;
+let meses = (2027 - anoAtual) * 12 + (4 - mesAtual);
+meses = Math.max(1, meses);
 const saldo = 690;
 const parcela = saldo / meses;
 
@@ -474,7 +472,6 @@ const parcela = saldo / meses;
   }
 
   formaSaldo.addEventListener("change", calcularParcelas);
-  document.getElementById("mesInicio").addEventListener("change", calcularParcelas);
   calcularParcelas();
 });
 
@@ -521,17 +518,6 @@ const parcela = saldo / meses;
   <option value="pix_mensal">Mensal via Pix</option>
   <option value="dinheiro_mensal">Mensal em dinheiro</option>
   <option value="cartao">Cartão de crédito (com juros da maquininha)</option>
-</select>
-
- <label for="mesInicio">Em qual mês deseja começar a pagar?</label>
-
-<select id="mesInicio" required style="width:100%; padding:16px; font-size:18px;">
-  <option value="">Escolha o mês</option>
-  <option value="1">Janeiro de 2027</option>
-  <option value="2">Fevereiro de 2027</option>
-  <option value="3">Março de 2027</option>
-  <option value="4">Abril de 2027</option>
-  <option value="5">Maio de 2027</option>
 </select>
     
 <div id="calculoParcelas" style="margin:15px 0; padding:15px; border:1px solid #ddd; border-radius:8px;">
