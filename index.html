@@ -633,7 +633,11 @@ async function confirmarReserva() {
 
   } catch (erro) {
     console.error("Erro na reserva:", erro);
-    alert("Não foi possível realizar a reserva: " + erro.message);
+   if (erro.message.includes("reservations_cpf_trip_ativo_unique")) {
+  alert("Atenção! Já existe uma reserva ativa com este CPF para esta viagem. Não é possível fazer outra reserva.");
+} else {
+  alert("Não foi possível realizar a reserva. Verifique os dados e tente novamente.");
+}
   } finally {
     botao.disabled = false;
     botao.textContent = "Confirmar reserva";
