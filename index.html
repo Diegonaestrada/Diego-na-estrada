@@ -483,6 +483,15 @@ const parcela = saldo / meses;
       required
     >
 
+<label for="cpfPassageiro">CPF</label>
+<input
+  type="text"
+  id="cpfPassageiro"
+  placeholder="000.000.000-00"
+  maxlength="14"
+  required
+>
+    
     <label for="telefonePassageiro">WhatsApp</label>
     <input
       type="tel"
@@ -550,16 +559,18 @@ document.getElementById("formReserva").addEventListener("submit", function(event
 
     const nome = document.getElementById("nomePassageiro").value.trim();
     const telefone = document.getElementById("telefonePassageiro").value.trim();
+    const cpf = document.getElementById("cpfPassageiro").value.trim();
 
-    if (!nome || !telefone) {
-        alert("Preencha seu nome e WhatsApp.");
-        return;
-    }
+   if (!nome || !telefone || !cpf) {
+  alert("Preencha seu nome, WhatsApp e CPF.");
+  return;
+}
 
     dadosPassageiro = {
-        nome: nome,
-        telefone: telefone
-    };
+  nome: nome,
+  telefone: telefone,
+  cpf: cpf
+};
 
     alert("Dados preenchidos com sucesso! Vamos escolher seu ônibus e assento.");
 });
