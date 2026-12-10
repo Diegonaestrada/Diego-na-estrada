@@ -120,7 +120,7 @@ async function carregarReservas() {
 
   const { data, error } = await supabaseClient
     .from("reservations")
-    .select("id, passenger_name, phone, seat_id, status, created_at, payment_deadline")
+   .select("id, passenger_name, phone, cpf, forma_entrada, forma_saldo, seat_id, status, created_at, payment_deadline")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -143,7 +143,17 @@ async function carregarReservas() {
   lista.innerHTML = reservasFiltradas.map(r => `
     <div style="border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:8px">
       <strong>${r.passenger_name}</strong><br>
-      WhatsApp: ${r.phone}<br>
+     WhatsApp: ${r.phone}<br>
+CPF: ${r.cpf || "Não informado"}<br>
+Entrada: ${
+  r.forma_entrada === "pix" ? "Pix" :
+  r.forma_entrada === "dinheiro" ? "Dinheiro" : "Não informado"
+}<br>
+Forma de pagamento do saldo: ${
+  r.forma_saldo === "pix_mensal" ? "Mensal via Pix" :
+  r.forma_saldo === "dinheiro_mensal" ? "Mensal em dinheiro" :
+  r.forma_saldo === "cartao" ? "Cartão de crédito" : "Não informado"
+}<br>
       Assento: ${r.seat_id}<br>
       Status: ${r.status}<br>
 
