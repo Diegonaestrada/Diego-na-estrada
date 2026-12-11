@@ -120,7 +120,7 @@ async function carregarReservas() {
 
   const { data, error } = await supabaseClient
     .from("reservations")
-   .select("id, passenger_name, phone, cpf, forma_entrada, forma_saldo, seat_id, status, created_at, payment_deadline")
+   .select("id, passenger_name, phone, cpf, forma_entrada, forma_saldo, seat_id, status, created_at, payment_deadline, aceite_politica, data_aceite_politica, versao_politica")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -145,6 +145,21 @@ async function carregarReservas() {
       <strong>${r.passenger_name}</strong><br>
      WhatsApp: ${r.phone}<br>
 CPF: ${r.cpf || "Não informado"}<br>
+
+Aceite da política: ${
+  r.aceite_politica
+    ? '<strong style="color:green;">ACEITO</strong>'
+    : '<strong style="color:red;">NÃO ACEITO</strong>'
+}<br>
+
+Data do aceite: ${
+  r.data_aceite_politica
+    ? new Date(r.data_aceite_politica).toLocaleString("pt-BR")
+    : "Não registrado"
+}<br>
+
+Versão da política: ${r.versao_politica || "Não registrada"}<br>
+
 Entrada: ${
   r.forma_entrada === "pix" ? "Pix" :
   r.forma_entrada === "dinheiro" ? "Dinheiro" : "Não informado"
