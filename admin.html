@@ -63,6 +63,8 @@
     <button onclick="filtrarReservas('cancelled')">Canceladas</button>
   </div>
 
+<button onclick="mostrarPassageiros()">Passageiros</button>
+    
   <button onclick="carregarReservas()">Atualizar reservas</button>
 
   <div id="lista"></div>
@@ -210,6 +212,50 @@ ${r.status === "rejected" || r.status === "cancelled" ? `
   `).join("");
 }
 
+async function mostrarPassageiros() {
+  const lista = document.getElementById("lista");
+
+  lista.innerHTML = "Carregando passageiros...";
+
+  const { data, error } = await supabaseClient
+    .from("reservations")
+    .select("passenger_name, phone, cpf, seat_id, status, trip_id")
+    .eq("trip_id", "295d44a7-2382-41ad-b890-1304f0c6b1cd")
+    .order("passenger_name", { ascending: true });
+
+  if (error) {
+    lista.innerHTML = "Erro ao carregar passageiros: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    lista.innerHTML = "Nenhum passageiro encontrado.";
+    return;
+  }
+
+  lista.innerHTML = `
+    <h3>Passageiros - 7ª Romaria</h3>
+    <table border="1" cellpadding="8" style="width:100%; border-collapse:collapse;">
+      <tr>
+        <th>Nome</th>
+        <th>WhatsApp</th>
+        <th>CPF</th>
+        <th>Assento</th>
+        <th>Status</th>
+      </tr>
+      ${data.map(p => `
+        <tr>
+          <td>${p.passenger_name || ""}</td>
+          <td>${p.phone || ""}</td>
+          <td>${p.cpf || ""}</td>
+          <td>${p.seat_id || ""}</td>
+          <td>${p.status || ""}</td>
+        </tr>
+      `).join("")}
+    </table>
+  `;
+}
+  
 async function excluirReserva(id) {
   const confirmar = confirm(
     "Tem certeza que deseja excluir definitivamente esta reserva?"
