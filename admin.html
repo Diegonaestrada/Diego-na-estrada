@@ -64,6 +64,8 @@
   </div>
 
 <button onclick="mostrarPassageiros()">Passageiros</button>
+
+    <button onclick="mostrarFinanceiro()">Financeiro</button>
     
   <button onclick="carregarReservas()">Atualizar reservas</button>
 
@@ -253,6 +255,65 @@ async function mostrarPassageiros() {
         </tr>
       `).join("")}
     </table>
+  `;
+}
+
+async function mostrarFinanceiro() {
+  const lista = document.getElementById("lista");
+
+  lista.innerHTML = "Carregando financeiro...";
+
+  const { data: reservas, error } = await supabaseClient
+    .from("reservations")
+    .select("id, passenger_name, cpf, status, trip_id")
+    .eq("trip_id", "295d44a7-2382-41ad-b890-1304f0c6b1cd")
+    .in("status", ["pending", "approved", "paid"]);
+
+  if (error) {
+    lista.innerHTML = "Erro ao carregar reservas: " + error.message;
+    return;
+  }
+
+  const { data: pagamentos, error: erroPagamentos } = await supabaseClient
+    .from("reservation_payments")
+    .select("reservation_id, amount");
+
+  if (erroPagamentos) {
+    lista.innerHTML = "Erro ao carregar pagamentos: " + erroPagamentos.message;
+    return;
+  }
+
+  const totalPrevisto = reservas.reduce((soma, r) => soma + 920, 0);
+
+  const totalRecebido = pagamentos.reduce(
+    (soma, p) => soma + Number(p.amount), 0
+  );
+
+  lista.innerHTML = `
+    <h3>Financeiro - 7ª Romaria</h3>
+
+    <p>Passageiros: ${reservas.length}</p>
+    <p>Total previsto: R$ ${totalPrevisto.toFixed(2)}</p>
+    <p>Total recebido: R$ ${totalRecebido.toFixed(2)}</p>
+    <p>Saldo a receber: R$ ${(totalPrevisto - totalRecebido).toFixed(2)}</p>
+
+    <h3>Controle por passageiro</h3>
+
+    ${reservas.map(r => {
+      const pagos = pagamentos
+        .filter(p => p.reservation_id === r.id)
+        .reduce((soma, p) => soma + Number(p.amount), 0);
+
+      return `
+        <div style="border:1px solid #ccc;padding:12px;margin:10px 0;border-radius:8px">
+          <strong>${r.passenger_name}</strong><br>
+          CPF: ${r.cpf || "Não informado"}<br>
+          Valor da viagem: R$ 920,00<br>
+          Total pago: R$ ${pagos.toFixed(2)}<br>
+          Saldo restante: R$ ${(920 - pagos).toFixed(2)}
+        </div>
+      `;
+    }).join("")}
   `;
 }
   
