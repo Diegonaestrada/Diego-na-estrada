@@ -276,7 +276,7 @@ async function mostrarFinanceiro() {
 
   const { data: pagamentos, error: erroPagamentos } = await supabaseClient
     .from("reservation_payments")
-    .select("reservation_id, amount");
+    .select("id, reservation_id, amount, payment_method, paid_at")
 
   if (erroPagamentos) {
     lista.innerHTML = "Erro ao carregar pagamentos: " + erroPagamentos.message;
@@ -311,6 +311,17 @@ async function mostrarFinanceiro() {
           Valor da viagem: R$ 920,00<br>
           Total pago: R$ ${pagos.toFixed(2)}<br>
           Saldo restante: R$ ${(920 - pagos).toFixed(2)}
+
+          <strong>Histórico de pagamentos:</strong><br>
+${pagamentos.filter(p => p.reservation_id === r.id).length
+  ? pagamentos
+      .filter(p => p.reservation_id === r.id)
+      .map(p => "R$ " + Number(p.amount).toLocaleString("pt-BR", {
+        minimumFractionDigits: 2
+      }))
+      .join("<br>")
+  : "Nenhum pagamento registrado"
+}<br>
 
 <br><button onclick="registrarPagamento('${r.id}')">Registrar pagamento</button>
           
