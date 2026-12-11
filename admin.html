@@ -311,13 +311,53 @@ async function mostrarFinanceiro() {
           Valor da viagem: R$ 920,00<br>
           Total pago: R$ ${pagos.toFixed(2)}<br>
           Saldo restante: R$ ${(920 - pagos).toFixed(2)}
+
+<br><button onclick="registrarPagamento('${r.id}')">Registrar pagamento</button>
+          
         </div>
       `;
     }).join("")}
   `;
 }
   
-async function excluirReserva(id) {
+async function registrarPagamento(id) {
+  const valor = Number(
+    prompt("Qual o valor recebido? Exemplo: 138")
+  );
+
+  if (!valor || valor <= 0) {
+    alert("Informe um valor válido.");
+    return;
+  }
+
+  const forma = prompt(
+    "Forma de pagamento: pix, dinheiro, credito ou debito"
+  );
+
+  if (!["pix", "dinheiro", "credito", "debito"].includes(forma)) {
+    alert("Forma de pagamento inválida.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("reservation_payments")
+    .insert({
+      reservation_id: id,
+      amount: valor,
+      payment_method: forma,
+      paid_at: new Date().toISOString()
+    });
+
+  if (error) {
+    alert("Erro ao registrar pagamento: " + error.message);
+    return;
+  }
+
+  alert("Pagamento registrado com sucesso!");
+  mostrarFinanceiro();
+}
+  
+  async function excluirReserva(id) {
   const confirmar = confirm(
     "Tem certeza que deseja excluir definitivamente esta reserva?"
   );
