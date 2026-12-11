@@ -515,6 +515,57 @@ const parcela = saldo / meses;
 <p><strong>Entrada obrigatória de R$ 230,00 para garantir a vaga.</strong></p>
 <p>O saldo restante será dividido em pagamentos mensais, conforme o mês escolhido. A viagem deverá estar totalmente quitada até 10 dias antes do embarque.</p>
     
+<div class="politica-reserva" style="margin:25px 0; padding:18px; border:1px solid #ccc; border-radius:10px;">
+
+  <h3>Política de Confirmação, Pagamento e Cancelamento</h3>
+
+  <p>Antes de continuar, é necessário ler todas as condições da viagem.</p>
+
+  <div id="textoPolitica" 
+       onscroll="verificarLeituraPolitica()"
+       style="height:220px; overflow-y:auto; padding:15px; background:#f5f5f5; border-radius:8px;">
+
+    <h4>1. Confirmação da reserva e compromisso financeiro</h4>
+    <p>A solicitação de reserva está sujeita à aprovação da Diego na Estrada Turismo. Após a aprovação, o passageiro terá 24 horas para pagar a entrada de R$ 230,00. A vaga será confirmada após a aprovação e a identificação do pagamento.</p>
+    <p>O passageiro declara estar ciente de que a organização assume compromissos financeiros com transporte, hospedagem e demais fornecedores. A desistência poderá gerar consequências financeiras, conforme esta política e a legislação aplicável.</p>
+
+    <h4>2. Valores e condições de pagamento</h4>
+    <p>O valor total da viagem é de R$ 920,00 por pessoa, sendo R$ 230,00 de entrada e R$ 690,00 de saldo restante.</p>
+    <p>O saldo poderá ser pago mensalmente por Pix ou dinheiro, ou por cartão de crédito, sujeito aos juros e encargos da maquininha. A quitação deverá ocorrer até 1º de junho de 2027.</p>
+
+    <h4>3. Desistência do passageiro</h4>
+    <p>A desistência deverá ser comunicada formalmente à Diego na Estrada Turismo pelos canais oficiais. A ausência ou falta de pagamento não substitui o pedido formal de cancelamento.</p>
+    <p>Serão considerados a antecedência do pedido, os compromissos assumidos, os valores recuperáveis junto aos fornecedores e as condições dos serviços contratados.</p>
+
+    <h4>4. Restituição de valores</h4>
+    <p>Eventuais retenções serão avaliadas conforme as despesas efetivamente assumidas e não recuperáveis, as condições dos fornecedores e a legislação vigente. Não haverá perda automática de todos os valores pagos. Caso exista saldo a restituir, a organização informará os valores e as condições.</p>
+
+    <h4>5. Transferência da reserva</h4>
+    <p>A transferência da vaga para outra pessoa dependerá de solicitação prévia e aprovação da organização, além da atualização dos dados e do cumprimento das exigências dos fornecedores.</p>
+
+    <h4>6. Não comparecimento</h4>
+    <p>O passageiro que não comparecer ao embarque será considerado ausente. Eventual restituição será analisada conforme os serviços contratados, os custos assumidos e a legislação aplicável.</p>
+
+    <h4>7. Cancelamento pela organização</h4>
+    <p>Se a viagem for cancelada pela Diego na Estrada Turismo, os passageiros serão comunicados e receberão as alternativas e providências cabíveis, respeitando seus direitos e a legislação vigente.</p>
+
+    <h4>8. Direito de arrependimento</h4>
+    <p>Nas contratações realizadas fora do estabelecimento comercial, inclusive por meios digitais, será observado o direito de arrependimento previsto no artigo 49 do Código de Defesa do Consumidor, quando aplicável.</p>
+
+    <h4>9. Ciência e aceitação</h4>
+    <p>Ao confirmar a reserva, o passageiro declara que leu e compreendeu as condições de confirmação, pagamento e cancelamento, reconhece o compromisso financeiro e se compromete a respeitar os prazos estabelecidos.</p>
+
+  </div>
+
+  <p id="avisoLeitura">Role o texto até o final para liberar a opção de aceite.</p>
+
+  <label style="display:flex; align-items:flex-start; gap:10px;">
+    <input type="checkbox" id="aceitePolitica" required disabled>
+    <span>Li e concordo com a Política de Confirmação, Pagamento e Cancelamento.</span>
+  </label>
+
+</div>
+    
     <button type="submit" class="botao">
       Continuar reserva
     </button>
@@ -549,10 +600,33 @@ const parcela = saldo / meses;
 </div>
 </section>
 <script>
+
+function verificarLeituraPolitica() {
+  const texto = document.getElementById("textoPolitica");
+  const checkbox = document.getElementById("aceitePolitica");
+  const aviso = document.getElementById("avisoLeitura");
+
+  if (
+    texto.scrollTop + texto.clientHeight >= texto.scrollHeight - 5
+  ) {
+    checkbox.disabled = false;
+    aviso.textContent = "Você chegou ao final da política. Agora pode marcar o aceite.";
+    aviso.style.color = "green";
+  }
+}
+  
 let dadosPassageiro = {};
 
 document.getElementById("formReserva").addEventListener("submit", function(event) {
     event.preventDefault();
+
+  const aceite = document.getElementById("aceitePolitica");
+
+if (!aceite.checked) {
+  alert("Para continuar, leia a política até o final e marque a opção Li e concordo.");
+  aceite.focus();
+  return;
+}
 
     const nome = document.getElementById("nomePassageiro").value.trim();
     const telefone = document.getElementById("telefonePassageiro").value.trim();
