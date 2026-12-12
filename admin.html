@@ -381,7 +381,7 @@ async function registrarPagamento(id) {
   
   async function excluirReserva(id) {
   const confirmar = confirm(
-    "Tem certeza que deseja excluir definitivamente esta reserva?"
+    "Excluir esta reserva e todos os pagamentos vinculados?"
   );
 
   if (!confirmar) return;
