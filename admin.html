@@ -314,13 +314,20 @@ async function mostrarFinanceiro() {
 
           <br><strong>Histórico de pagamentos:</strong><br>
 ${pagamentos.filter(p => p.reservation_id === r.id).length
-  ? pagamentos
-      .filter(p => p.reservation_id === r.id)
-      .map(p => "R$ " + Number(p.amount).toLocaleString("pt-BR", {
+
+? pagamentos
+    .filter(p => p.reservation_id === r.id)
+    .map(p =>
+      '<div style="margin:6px 0;">R$ ' +
+      Number(p.amount).toLocaleString("pt-BR", {
         minimumFractionDigits: 2
-      }))
-      .join("<br>")
-  : "Nenhum pagamento registrado"
+      }) +
+      ' <button onclick="editarPagamento(\'' + p.id + '\')">Editar</button>' +
+      ' <button onclick="excluirPagamento(\'' + p.id + '\')">Excluir</button>' +
+      '</div>'
+    ).join("")
+: "Nenhum pagamento registrado"
+  
 }<br>
 
 <br><button onclick="registrarPagamento('${r.id}')">Registrar pagamento</button>
@@ -408,6 +415,61 @@ function enviarWhatsApp(nome, telefone, assento) {
   const link = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem);
 
   window.open(link, "_blank");
+}
+
+  async function editarPagamento(id) {
+  const { data, error } = await supabaseClient
+    .from("reservation_payments")
+    .select("amount")
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    alert("Erro ao buscar pagamento: " + error.message);
+    return;
+  }
+
+  const novoValor = Number(prompt(
+    "Informe o novo valor do pagamento:",
+    data.amount
+  ));
+
+  if (!novoValor || novoValor <= 0) {
+    alert("Informe um valor válido.");
+    return;
+  }
+
+  const { error: erroAtualizar } = await supabaseClient
+    .from("reservation_payments")
+    .update({ amount: novoValor })
+    .eq("id", id);
+
+  if (erroAtualizar) {
+    alert("Erro ao editar: " + erroAtualizar.message);
+    return;
+  }
+
+  alert("Pagamento atualizado!");
+  mostrarFinanceiro();
+}
+
+async function excluirPagamento(id) {
+  if (!confirm("Deseja realmente excluir este pagamento?")) {
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("reservation_payments")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Erro ao excluir: " + error.message);
+    return;
+  }
+
+  alert("Pagamento excluído!");
+  mostrarFinanceiro();
 }
   
   async function aprovarReserva(id) {
