@@ -318,7 +318,7 @@ ${pagamentos.filter(p => p.reservation_id === r.id).length
 ? pagamentos
     .filter(p => p.reservation_id === r.id)
     .map(p =>
-      '<div style="margin:6px 0;">R$ ' +
+     '<div style="margin:6px 0;">' + (p.paid_at ? new Date(p.paid_at).toLocaleDateString("pt-BR") : "Data não informada") + ' — R$ ' +
       Number(p.amount).toLocaleString("pt-BR", {
         minimumFractionDigits: 2
       }) +
