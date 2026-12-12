@@ -559,10 +559,12 @@ const parcela = saldo / meses;
 
   <p id="avisoLeitura">Role o texto até o final para liberar a opção de aceite.</p>
 
-  <label style="display:flex; align-items:flex-start; gap:10px;">
-    <input type="checkbox" id="aceitePolitica" required disabled>
-    <span>Li e concordo com a Política de Confirmação, Pagamento e Cancelamento.</span>
-  </label>
+  <label style="display:flex; align-items:flex-start; gap:10px; width:100%; box-sizing:border-box;">
+  <input type="checkbox" id="aceitePolitica" required disabled style="flex-shrink:0; margin-top:4px;">
+  <span style="flex:1; min-width:0; display:block;">
+    Li e concordo com a Política de Confirmação, Pagamento e Cancelamento.
+  </span>
+</label>
 
 </div>
     
